@@ -9,9 +9,9 @@ body[data-scene=snow]{--paper:#f6f4f2}
 #scroll{height:100%;isolation:isolate;touch-action:pan-y pinch-zoom;user-select:none}
 .art{z-index:-1;pointer-events:none}
 .painting{opacity:0;transition:opacity 1.25s;background-position:top left;background-size:cover}
-.peak{background-image:url(assets/peak.webp)}
-.rain{background-image:url(assets/rain.webp)}
-.snow{background-image:url(assets/snow.webp)}
+.peak{background-image:url(assets/peak.png)}
+.rain{background-image:url(assets/rain.png)}
+.snow{background-image:url(assets/snow.png)}
 .painting img{position:absolute;width:100%;height:100%;bottom:0;object-fit:cover;object-position:49% 48%}
 .peak{filter:saturate(.82) brightness(1.034)}
 [data-scene=peak] .peak,[data-scene=rain] .rain,[data-scene=snow] .snow{opacity:1}
@@ -66,7 +66,7 @@ dialog[open]{animation:unroll .42s ease-out}
 dialog::backdrop{background:#100e0c66;backdrop-filter:blur(5px)}
 @keyframes unroll{from{transform:translateX(100%)}}
 article{position:relative;padding: max(85px,12svh) 12% 70px;isolation:isolate;min-height:100%;display:flex;flex-direction:column;justify-content:center}
-article:before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/peak.webp) left top/auto 100%;opacity:.31;filter:grayscale(1);mix-blend-mode:multiply}
+article:before{content:"";position:absolute;inset:0;z-index:-1;background:url(assets/peak.png) left top/auto 100%;opacity:.31;filter:grayscale(1);mix-blend-mode:multiply}
 #close{position:absolute;top:max(22px,env(safe-area-inset-top));right:6%}
 .kicker{font-size:.95rem;letter-spacing:.15em;display:flex;align-items:center;gap:1em}
 .kicker span{width:2.6em;height:1px;background:#998a73}
