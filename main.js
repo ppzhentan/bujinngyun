@@ -3,9 +3,9 @@ const $=s=>document.querySelector(s);
 const body=document.body;
 const views=[...document.querySelectorAll('[data-view]')];
 const texts={peak:['風無相','雲無常'],rain:['夜雨落','故人遠'],snow:['千山雪','一人行']};
-const music=createSoundscape(), story=$('#story');
+const music=$('#music'), story=$('#story');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let scene='peak',paused=reduce.matches,playing=false;
+let scene='peak',paused=reduce.matches;
 function choose(n){
   const selected=views[(n+views.length)%views.length];
   if(scene===selected.dataset.view)return;
@@ -14,7 +14,7 @@ function choose(n){
   document.querySelectorAll('#verse span').forEach((span,i)=>span.textContent=texts[scene][i]);
   if(!paused)$('#verse').animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:900});
   $('meta[name=theme-color]').content={peak:'#f6ebd9',rain:'#101b28',snow:'#f6f4f2'}[scene];
-  music.setWeather(scene);resetSky();
+  resetSky();
 }
 views.forEach((button,i)=>button.onclick=()=>choose(i));
 function move(delta){choose(views.findIndex(btn=>btn.dataset.view===scene)+delta)}
@@ -35,14 +35,22 @@ $('#scroll').addEventListener('touchend',e=>{
 $('#read').onclick=()=>story.showModal();
 $('#close').onclick=()=>story.close();
 story.onclick=e=>{if(e.target===story)story.close()};
-$('#audio').onclick=async function(){
-  try{
-    if(playing)music.stop();else await music.start();
-    playing=!playing;
-    this.setAttribute('aria-pressed',playing);
-    this.title=playing?'关闭声音':'开启声音';
-    $('.audio-text').textContent=playing?'静音':'听风';
-  }catch{this.title='当前浏览器无法播放声音';$('.audio-text').textContent='无声'}
+const audioButton=$('#audio');
+music.volume=.5;
+music.onplay=music.onpause=()=>{
+  audioButton.setAttribute('aria-pressed',!music.paused);
+  audioButton.title=music.paused?'开启声音':'关闭声音';
+  $('.audio-text').textContent=music.paused?'听风':'静音';
+};
+audioButton.onclick=async()=>{
+  if(!music.paused)return music.pause();
+  try{await music.play()}
+  catch(error){
+    if(error.name==='AbortError')return;
+    audioButton.setAttribute('aria-pressed',false);
+    audioButton.title='当前浏览器无法播放声音';
+    $('.audio-text').textContent='无声';
+  }
 };
 const full=$('#expand');
 function label(button,text){button.title=text;button.setAttribute('aria-label',text)}
